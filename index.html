@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helvetia Manager — Bâtis ta société en Suisse</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#102a43">
+<style>
+:root{--bg:#eef3f6;--card:#fff;--ink:#14212b;--muted:#637381;--red:#d52b1e;--red2:#b51f14;--green:#147a4d;--blue:#145da0;--gold:#c98a12;--line:#dbe4ea;--soft:#f6f9fb;--radius:18px}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,#e7eef3,#f7f9fa 260px);color:var(--ink)}
+button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:860px;margin:0 auto;padding:18px 14px 110px}
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topin{max-width:860px;margin:auto;padding:12px 14px;display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:13px;flex:0 0 auto;box-shadow:0 6px 18px rgba(16,42,67,.22)}
+.brand{font-weight:900;font-size:20px;line-height:1.05}.sub{color:var(--muted);font-size:13px;margin-top:3px}.cash{margin-left:auto;text-align:right}.cash b{font-size:19px}.cash span{display:block;color:var(--muted);font-size:12px}
+.hero{text-align:center;padding:30px 12px 18px}.heroLogo{width:132px;height:132px;margin:0 auto 14px;display:block;filter:drop-shadow(0 16px 28px rgba(16,42,67,.25))}.slogan{font-weight:900;color:var(--red);letter-spacing:.08em;text-transform:uppercase;font-size:13px;margin-bottom:10px}.hero h1{font-size:clamp(38px,8vw,64px);line-height:.95;margin:0;letter-spacing:-.04em}.hero p{font-size:19px;color:#405363;max-width:620px;margin:16px auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:14px 0;box-shadow:0 8px 28px rgba(20,33,43,.06)}
+.card h2{margin:0 0 8px;font-size:23px}.card h3{margin:0 0 6px;font-size:18px}.muted{color:var(--muted)}.small{font-size:13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.grid{grid-template-columns:1fr}.cash b{font-size:16px}}
+.choice{width:100%;text-align:left;background:var(--soft);border:2px solid var(--line);border-radius:15px;padding:15px;color:var(--ink)}.choice:hover{border-color:#a9bfce}.choice.sel{border-color:var(--red);background:#fff4f2}.choice b{display:block;font-size:17px;margin-bottom:4px}.choice span{color:var(--muted);font-size:14px}
+label{font-weight:750;display:block;margin:14px 0 7px}input,select{width:100%;padding:14px;border:1px solid #b9c8d2;border-radius:12px;background:#fff;color:var(--ink)}
+.btn{border:0;border-radius:13px;padding:13px 17px;font-weight:850;background:#e8eff4;color:var(--ink)}.btn:hover{filter:brightness(.97)}.btn.primary{background:var(--red);color:#fff}.btn.primary:hover{background:var(--red2)}.btn.green{background:var(--green);color:#fff}.btn.blue{background:var(--blue);color:#fff}.btn.ghost{background:#fff;border:1px solid var(--line)}.btn:disabled{opacity:.45;cursor:not-allowed}.big{width:100%;padding:17px;font-size:19px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row .grow{flex:1}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(255,255,255,.97);border-top:1px solid var(--line)}.tabsin{max-width:860px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr)}.tab{background:none;border:0;padding:13px 4px 11px;font-weight:800;color:var(--muted)}.tab.sel{color:var(--red);box-shadow:inset 0 3px var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}@media(max-width:640px){.kpis{grid-template-columns:1fr 1fr}}.kpi{background:var(--soft);border-radius:14px;padding:14px}.kpi span{display:block;color:var(--muted);font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:.04em}.kpi b{font-size:21px}
+.bar{height:11px;background:#e3ebf0;border-radius:99px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--green);border-radius:99px}.bar.red i{background:var(--red)}.bar.blue i{background:var(--blue)}.bar.gold i{background:var(--gold)}
+.pill{display:inline-block;padding:5px 9px;border-radius:99px;background:#eaf2f8;color:#24506f;font-size:12px;font-weight:800;margin:2px}.pill.good{background:#e6f5ec;color:#11633e}.pill.warn{background:#fff2d8;color:#815b08}.pill.bad{background:#ffe8e5;color:#9c2117}
+.step{display:flex;align-items:center;gap:10px}.step button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:22px;font-weight:900}.step output{font-size:20px;font-weight:900;min-width:92px;text-align:center}
+.offer{border:1px solid var(--line);border-radius:15px;padding:16px;margin:12px 0;background:#fbfcfd}.price{font-size:22px;font-weight:900}.pos{color:var(--green)}.neg{color:var(--red)}.log{padding-left:20px}.log li{margin:8px 0}.notice{border-left:5px solid var(--gold);background:#fffaf0}.danger{border-left:5px solid var(--red);background:#fff5f4}.success{border-left:5px solid var(--green);background:#f2fbf6}
+.footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin"><img class="logo" src="logo.svg" alt="Logo Helvetia Manager"><div><div class="brand">Helvetia Manager</div><div class="sub" id="topSub">Bâtis ta société en Suisse</div></div><div class="cash" id="topCash"></div></div></header>
+<main class="wrap" id="app"></main>
+<nav class="tabs hidden" id="tabs"><div class="tabsin">
+<button class="tab" data-tab="home">Accueil</button><button class="tab" data-tab="company">Entreprise</button><button class="tab" data-tab="contracts">Contrats</button><button class="tab" data-tab="rivals">Concurrence</button>
+</div></nav>
+<script>
+'use strict';
+const SAVE_KEY='helvetia-manager-1';
+const SECTORS={
+ nettoyage:{label:'Nettoyage',desc:'Contrats réguliers, démarrage facile.',base:18,ticket:420,salary:4200,rent:1800,cost:.34,icon:'🧹'},
+ batiment:{label:'Bâtiment & rénovation',desc:'Gros chantiers, gros gains, plus de risques.',base:7,ticket:2600,salary:5600,rent:2800,cost:.48,icon:'🏗️'},
+ logistique:{label:'Logistique & transport',desc:'Livraisons et dépôts pour entreprises.',base:11,ticket:950,salary:5000,rent:3400,cost:.42,icon:'🚚'},
+ restaurant:{label:'Restaurant',desc:'Clients tous les jours, réputation décisive.',base:55,ticket:68,salary:4300,rent:4200,cost:.38,icon:'🍽️'},
+ informatique:{label:'Services informatiques',desc:'Peu de clients, factures élevées.',base:6,ticket:2400,salary:7200,rent:2200,cost:.18,icon:'💻'},
+ commerce:{label:'Commerce de proximité',desc:'Ventes régulières, prix et accueil comptent.',base:80,ticket:42,salary:4500,rent:3600,cost:.55,icon:'🛍️'}
+};
+const CANTONS={
+ Vaud:{demand:1,rent:1},Genève:{demand:1.22,rent:1.35},Zurich:{demand:1.3,rent:1.45},Berne:{demand:1.05,rent:.95},Fribourg:{demand:.92,rent:.82},Valais:{demand:.88,rent:.78}
+};
+const CLIENTS=['Hôtel du Lac','Clinique Léman','Commune de Bellevue','Garage Central','Bureau Alpina','École des Pins','Résidence Soleil','Atelier Brunner','Café de la Gare','Immeuble Horizon','PME Novatech','Centre sportif'];
+const RIVAL_NAMES=['Alpen Group','Suisse Services','Léman Pro','Helvetic Solutions','Nordika SA','Proxima Group'];
+const MONTHS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const round100=v=>Math.round(v/100)*100;
+function money(v){return 'CHF '+Math.round(v).toLocaleString('fr-CH').replace(/,/g,'’')}
+function dateLabel(s){return MONTHS[(s.month-1)%12]+' '+(2027+Math.floor((s.month-1)/12))}
+function sector(s){return SECTORS[s.company.sector]}
+function capacity(s){return 2+s.staff*2+s.sales}
+function contractLoad(s){return s.contracts.reduce((a,c)=>a+c.load,0)}
+function playerScore(s){return clamp((s.quality*.45+s.reputation*.35+(160-s.price)*.25+Math.sqrt(s.marketing)*.55+s.staff*3+s.sales*5),5,180)}
+function makeOffers(s,rng=Math.random){
+ const sec=sector(s), out=[];
+ for(let i=0;i<3;i++){
+  const months=2+Math.floor(rng()*5), load=1+Math.floor(rng()*3);
+  const monthly=round100(sec.ticket*(5+rng()*11)*load*(0.9+rng()*.35));
+  out.push({id:'o'+s.month+'-'+i+'-'+Math.floor(rng()*99999),client:CLIENTS[Math.floor(rng()*CLIENTS.length)],monthly,months,load,minRep:clamp(35+Math.floor(rng()*40),30,85),minQuality:clamp(35+Math.floor(rng()*45),30,90),type:rng()<.35?'Appel d’offres':'Contrat direct'});
+ }
+ return out;
+}
+function objectives(s){
+ return [
+  {title:'Signer ton premier contrat',desc:'Va dans Contrats et gagne un client.',done:s.stats.contractsSigned>=1,reward:2000},
+  {title:'Atteindre '+money(s.startCapital*1.4)+' de trésorerie',desc:'Gagne plus que tu dépenses.',done:s.cash>=s.startCapital*1.4,reward:3000},
+  {title:'Avoir 3 employés',desc:'Recrute dans Entreprise pour prendre plus de travail.',done:s.staff+s.sales>=3,reward:4000},
+  {title:'Réputation 65/100',desc:'Qualité élevée et contrats terminés proprement.',done:s.reputation>=65,reward:5000},
+  {title:'20 % de part de marché',desc:'Bats la concurrence avec prix, qualité et marketing.',done:s.marketShare>=20,reward:8000},
+  {title:'CHF 250’000 de chiffre d’affaires cumulé',desc:'Fais grandir la société mois après mois.',done:s.cumulativeRevenue>=250000,reward:12000},
+  {title:'Devenir n°1 du canton',desc:'Dépasse chaque concurrent en part de marché.',done:s.rivals.every(r=>s.marketShare>=r.share),reward:20000}
+ ];
+}
+function createState(opts,rng=Math.random){
+ const s={version:1,started:true,company:{name:(opts.name||'Ma société').trim()||'Ma société',sector:opts.sector||'nettoyage',canton:opts.canton||'Vaud'},month:1,cash:+opts.capital||50000,startCapital:+opts.capital||50000,debt:0,reputation:50,quality:50,price:100,marketing:1000,staff:1,sales:0,clients:0,marketShare:12,cumulativeRevenue:0,contracts:[],offers:[],rivals:[],objectiveIndex:0,points:0,level:1,log:[],pendingEvent:null,lastSummary:null,gameOver:false,stats:{contractsSigned:0,contractsDone:0,profitMonths:0}};
+ s.rivals=RIVAL_NAMES.slice(0,3).map((name,i)=>({name,share:[34,29,25][i],price:92+i*7,quality:48+i*8,strength:55+i*9}));
+ s.offers=makeOffers(s,rng);
+ s.log.push('Société créée dans le canton de '+s.company.canton+'. À toi de signer les premiers clients.');
+ return s;
+}
+function bidChance(s,o){
+ let c=48+(s.reputation-o.minRep)*.55+(s.quality-o.minQuality)*.55+(105-s.price)*.35+s.sales*7;
+ if(contractLoad(s)+o.load>capacity(s))c-=22;
+ return Math.round(clamp(c,8,94));
+}
+function bid(s,id,rng=Math.random){
+ const i=s.offers.findIndex(o=>o.id===id); if(i<0)return {ok:false,msg:'Offre introuvable.'};
+ const o=s.offers[i], chance=bidChance(s,o);
+ if(rng()*100<chance){
+  s.offers.splice(i,1); s.contracts.push({...o,monthsLeft:o.months}); s.stats.contractsSigned++; s.points+=20; s.reputation=clamp(s.reputation+2,0,100);
+  s.log.unshift('Contrat signé avec '+o.client+' : '+money(o.monthly)+' par mois pendant '+o.months+' mois.');
+  return {ok:true,msg:'Contrat signé avec '+o.client+' !'};
+ }
+ s.offers.splice(i,1); s.reputation=clamp(s.reputation-1,0,100); s.log.unshift(o.client+' a choisi un concurrent cette fois.');
+ return {ok:false,msg:o.client+' a choisi un concurrent. Améliore qualité, prix ou réputation.'};
+}
+const EVENTS=[
+ {title:'Un gros client hésite',text:'Il demande une remise pour signer vite.',a:'Accorder -10 % ce mois',b:'Tenir tes prix',ea:s=>{s.cash-=1200;s.reputation=clamp(s.reputation+4,0,100);return 'Remise accordée : réputation +4, trésorerie -CHF 1’200.'},eb:s=>{if(Math.random()<.5){s.cash+=2500;return 'Il signe au prix fort : +CHF 2’500.'}s.reputation=clamp(s.reputation-2,0,100);return 'Il part chez un concurrent : réputation -2.'}},
+ {title:'Panne de matériel',text:'Un équipement important lâche.',a:'Réparer tout de suite',b:'Attendre le mois prochain',ea:s=>{s.cash-=2200;return 'Réparation payée : -CHF 2’200, service normal.'},eb:s=>{s.quality=clamp(s.quality-6,0,100);s.reputation=clamp(s.reputation-3,0,100);return 'Qualité -6 et réputation -3.'}},
+ {title:'Bouche-à-oreille',text:'Un client satisfait parle de toi dans le canton.',a:'Investir dans la pub locale',b:'Laisser faire',ea:s=>{s.cash-=1500;s.reputation=clamp(s.reputation+6,0,100);return 'Campagne locale : réputation +6, -CHF 1’500.'},eb:s=>{s.reputation=clamp(s.reputation+2,0,100);return 'Réputation +2 sans dépenser.'}},
+ {title:'Employé motivé',text:'Un membre de l’équipe propose une idée pour mieux travailler.',a:'Former l’équipe',b:'Pas maintenant',ea:s=>{s.cash-=1800;s.quality=clamp(s.quality+7,0,100);return 'Formation : qualité +7, -CHF 1’800.'},eb:s=>{return 'Rien ne change ce mois-ci.'}}
+];
+function checkObjectives(s){
+ const list=objectives(s), done=[];
+ while(s.objectiveIndex<list.length && list[s.objectiveIndex].done){
+  const o=list[s.objectiveIndex]; s.cash+=o.reward; s.points+=50; done.push(o.title+' (+'+money(o.reward)+')'); s.objectiveIndex++;
+ }
+ s.level=1+Math.floor(s.points/100);
+ return done;
+}
+function advanceMonth(s,rng=Math.random){
+ if(s.gameOver)return null;
+ const sec=sector(s), canton=CANTONS[s.company.canton];
+ const rivalAvg=s.rivals.reduce((a,r)=>a+r.strength,0)/s.rivals.length;
+ const demandFactor=canton.demand*(1.55-s.price/100*.55)*(.72+s.quality/100*.55)*(1+Math.min(.45,Math.sqrt(s.marketing)/110))*(.82+s.reputation/260)*(clamp(playerScore(s)/rivalAvg,.65,1.45));
+ s.clients=Math.max(0,Math.round(sec.base*demandFactor*(0.9+rng()*.2)));
+ let baseRevenue=s.clients*sec.ticket*s.price/100;
+ let contractRevenue=0; const finished=[];
+ s.contracts.forEach(c=>{contractRevenue+=c.monthly;c.monthsLeft--;if(c.monthsLeft<=0)finished.push(c)});
+ s.contracts=s.contracts.filter(c=>c.monthsLeft>0);
+ finished.forEach(c=>{s.stats.contractsDone++;s.reputation=clamp(s.reputation+3,0,100);s.points+=15;s.log.unshift('Contrat terminé proprement avec '+c.client+'. Réputation +3.')});
+ const overload=contractLoad(s)>capacity(s);
+ if(overload){baseRevenue*=.82;s.reputation=clamp(s.reputation-4,0,100);s.quality=clamp(s.quality-3,0,100)}
+ const revenue=Math.round(baseRevenue+contractRevenue);
+ const costs=Math.round(sec.rent*canton.rent+s.staff*sec.salary+s.sales*5500+s.marketing+revenue*sec.cost+s.quality*18+s.debt*.008);
+ const profit=revenue-costs; s.cash+=profit; s.cumulativeRevenue+=revenue; if(profit>0){s.stats.profitMonths++;s.points+=10}
+ // Concurrence vivante
+ s.rivals.forEach(r=>{r.price=clamp(r.price+Math.round((rng()-.5)*8),75,135);r.quality=clamp(r.quality+Math.round((rng()-.45)*7),25,95);r.strength=clamp(r.quality*.65+(160-r.price)*.35+(rng()-.5)*8,20,130)});
+ const scores=[playerScore(s),...s.rivals.map(r=>r.strength)], total=scores.reduce((a,b)=>a+b,0);
+ s.marketShare=Math.round(scores[0]/total*100); s.rivals.forEach((r,i)=>r.share=Math.round(scores[i+1]/total*100));
+ s.reputation=clamp(s.reputation+(s.quality-s.reputation)*.06+(profit>0?1:-1),0,100);
+ s.month++; s.offers=makeOffers(s,rng);
+ const done=checkObjectives(s);
+ s.pendingEvent=rng()<.48?EVENTS[Math.floor(rng()*EVENTS.length)]:null;
+ if(s.cash<-10000)s.gameOver=true;
+ s.lastSummary={date:dateLabel({...s,month:s.month-1}),revenue,costs,profit,clients:s.clients,contractRevenue:Math.round(contractRevenue),overload,done,share:s.marketShare};
+ s.log.unshift(s.lastSummary.date+' : '+money(revenue)+' de revenus, '+money(costs)+' de charges, résultat '+(profit>=0?'+':'')+money(profit)+'.');
+ return s.lastSummary;
+}
+function normalize(s){
+ if(!s||!s.company||!SECTORS[s.company.sector])return null;
+ const base=createState({name:s.company.name,sector:s.company.sector,canton:s.company.canton,capital:s.startCapital||50000},()=>.5);
+ return {...base,...s,company:{...base.company,...s.company},stats:{...base.stats,...(s.stats||{})},contracts:s.contracts||[],offers:s.offers||base.offers,rivals:s.rivals||base.rivals,log:s.log||[]};
+}
+if(typeof module!=='undefined')module.exports={createState,advanceMonth,bid,bidChance,objectives,normalize,capacity,contractLoad,SECTORS,CANTONS};
+
+/* Interface */
+let state=null, tab='home', setup={name:'',sector:'nettoyage',canton:'Vaud',capital:50000}, notice='';
+const app=typeof document!=='undefined'?document.getElementById('app'):null;
+function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(state))}catch(e){}}
+function load(){try{state=normalize(JSON.parse(localStorage.getItem(SAVE_KEY)))}catch(e){state=null}}
+function setTab(t){tab=t;render();window.scrollTo({top:0,behavior:'smooth'})}
+function header(){
+ const sub=document.getElementById('topSub'), cash=document.getElementById('topCash'), tabs=document.getElementById('tabs');
+ if(!state){sub.textContent='Bâtis ta société en Suisse';cash.innerHTML='';tabs.classList.add('hidden');return}
+ sub.textContent=state.company.name+' · '+dateLabel(state)+' · Niveau '+state.level;
+ cash.innerHTML='<b class="'+(state.cash<0?'neg':'')+'">'+money(state.cash)+'</b><span>Trésorerie</span>';
+ tabs.classList.remove('hidden');
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('sel',b.dataset.tab===tab));
+}
+function setupView(){
+ const sectors=Object.entries(SECTORS).map(([k,v])=>'<button class="choice '+(setup.sector===k?'sel':'')+'" onclick="pickSector(\''+k+'\')"><b>'+v.icon+' '+v.label+'</b><span>'+v.desc+'</span></button>').join('');
+ const caps=[20000,50000,100000].map(v=>'<button class="choice '+(setup.capital===v?'sel':'')+'" onclick="pickCapital('+v+')"><b>'+money(v)+'</b><span>'+(v===20000?'Défi : petit budget, chaque franc compte.':v===50000?'Équilibré : parfait pour commencer.':'Confortable : recrute et investis vite.')+'</span></button>').join('');
+ return '<section class="hero"><img class="heroLogo" src="logo.svg" alt="Logo Helvetia Manager"><div class="slogan">Bâtis · Gagne · Deviens n°1</div><h1>Helvetia<br>Manager</h1><p>Crée ta société en Suisse, signe des contrats, bats la concurrence et deviens n°1 de ton canton.</p></section>'+
+ '<section class="card"><h2>1. Ta société</h2><label>Nom de la société</label><input id="companyName" maxlength="40" placeholder="Ex. Léman Nettoyage Sàrl" value="'+esc(setup.name)+'">'+
+ '<label>Canton</label><select id="canton">'+Object.keys(CANTONS).map(c=>'<option '+(setup.canton===c?'selected':'')+'>'+c+'</option>').join('')+'</select></section>'+
+ '<section class="card"><h2>2. Ton secteur</h2><div class="grid">'+sectors+'</div></section>'+
+ '<section class="card"><h2>3. Ton capital de départ</h2><div class="grid">'+caps+'</div><p class="muted">But simple : gagner des clients, garder une trésorerie positive et accomplir ton cahier des charges.</p><button class="btn primary big" onclick="startGame()">Créer ma société</button></section><div class="footer">Jeu séparé de Fortune Léman · sauvegarde automatique sur cet appareil</div>';
+}
+function objectiveCard(){
+ const list=objectives(state), o=list[state.objectiveIndex];
+ if(!o)return '<section class="card success"><h2>🏆 Cahier des charges terminé</h2><p>Tu es une référence dans ton canton. Continue à faire grandir la société.</p></section>';
+ return '<section class="card notice"><h2>🎯 Cahier des charges</h2><h3>'+esc(o.title)+'</h3><p class="muted">'+esc(o.desc)+'</p><span class="pill warn">Récompense : '+money(o.reward)+'</span> <span class="pill">Étape '+(state.objectiveIndex+1)+' / '+list.length+'</span></section>';
+}
+function summaryCard(){
+ const x=state.lastSummary; if(!x)return '';
+ return '<section class="card '+(x.profit>=0?'success':'danger')+'"><h2>Résumé de '+esc(x.date)+'</h2><div class="kpis"><div class="kpi"><span>Revenus</span><b>'+money(x.revenue)+'</b></div><div class="kpi"><span>Charges</span><b>'+money(x.costs)+'</b></div><div class="kpi"><span>Résultat</span><b class="'+(x.profit>=0?'pos':'neg')+'">'+(x.profit>=0?'+':'')+money(x.profit)+'</b></div><div class="kpi"><span>Part de marché</span><b>'+x.share+' %</b></div></div>'+
+ (x.overload?'<p class="neg"><b>Trop de travail pour ton équipe :</b> réputation et qualité ont baissé. Recrute ou refuse des contrats.</p>':'')+
+ (x.done.length?'<p class="pos"><b>Objectif réussi :</b> '+x.done.map(esc).join(' · ')+'</p>':'')+'</section>';
+}
+function eventCard(){
+ const e=state.pendingEvent; if(!e)return '';
+ return '<section class="card notice"><h2>⚡ '+esc(e.title)+'</h2><p>'+esc(e.text)+'</p><div class="grid"><button class="btn blue" onclick="chooseEvent(0)">'+esc(e.a)+'</button><button class="btn ghost" onclick="chooseEvent(1)">'+esc(e.b)+'</button></div></section>';
+}
+function homeView(){
+ const sec=sector(state);
+ return (notice?'<section class="card success"><b>'+esc(notice)+'</b></section>':'')+eventCard()+summaryCard()+
+ '<section class="card"><h2>1. Ta situation</h2><p><b>'+esc(state.company.name)+'</b> · '+sec.icon+' '+sec.label+' · Canton de '+esc(state.company.canton)+'</p><div class="kpis"><div class="kpi"><span>Date</span><b>'+dateLabel(state)+'</b></div><div class="kpi"><span>Niveau</span><b>'+state.level+'</b></div><div class="kpi"><span>Réputation</span><b>'+Math.round(state.reputation)+'/100</b></div><div class="kpi"><span>Marché</span><b>'+state.marketShare+' %</b></div></div></section>'+
+ '<section class="card"><h2>2. Ton argent</h2><div class="kpis"><div class="kpi"><span>Trésorerie</span><b class="'+(state.cash<0?'neg':'')+'">'+money(state.cash)+'</b></div><div class="kpi"><span>Dette</span><b>'+money(state.debt)+'</b></div><div class="kpi"><span>Contrats actifs</span><b>'+state.contracts.length+'</b></div><div class="kpi"><span>Équipe</span><b>'+(state.staff+state.sales)+'</b></div></div>'+(state.cash<5000?'<p class="neg"><b>Trésorerie basse.</b> Signe un contrat, baisse les dépenses ou emprunte dans Entreprise.</p>':'')+'</section>'+
+ objectiveCard()+
+ '<section class="card"><h2>3. Ce que tu peux faire maintenant</h2><div class="grid"><button class="choice" onclick="setTab(\'contracts\')"><b>📄 Signer des contrats</b><span>'+state.offers.length+' offres t’attendent.</span></button><button class="choice" onclick="setTab(\'company\')"><b>🏢 Gérer l’entreprise</b><span>Prix, qualité, marketing, recrutement.</span></button><button class="choice" onclick="setTab(\'rivals\')"><b>⚔️ Voir la concurrence</b><span>Qui est devant toi dans le canton ?</span></button><button class="choice" onclick="quickQuality()"><b>⭐ Améliorer la qualité</b><span>Formation équipe : CHF 2’500, qualité +8.</span></button></div></section>'+
+ '<section class="card"><h2>4. Avancer</h2><p class="muted">Les clients paient, les salaires et le loyer tombent, la concurrence bouge.</p><button class="btn primary big" onclick="nextMonth()" '+(state.gameOver?'disabled':'')+'>Mois suivant →</button></section>'+
+ '<section class="card"><h2>Dernières nouvelles</h2><ul class="log">'+state.log.slice(0,6).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><button class="btn ghost" onclick="resetGame()">Recommencer une société</button></section>';
+}
+function companyView(){
+ const sec=sector(state), load=contractLoad(state), cap=capacity(state);
+ return (notice?'<section class="card success"><b>'+esc(notice)+'</b></section>':'')+
+ '<section class="card"><h2>Entreprise</h2><p class="muted">Trois réglages simples. Prix bas = plus de clients. Qualité haute = meilleure réputation. Marketing = plus de visibilité.</p>'+
+ '<h3>Prix : '+state.price+' % du prix normal</h3><div class="step"><button onclick="changePrice(-5)">−</button><output>'+state.price+' %</output><button onclick="changePrice(5)">+</button></div>'+
+ '<h3 style="margin-top:22px">Qualité : '+Math.round(state.quality)+'/100</h3><div class="bar"><i style="width:'+state.quality+'%"></i></div><button class="btn green" onclick="quickQuality()">Former l’équipe · CHF 2’500 · qualité +8</button>'+
+ '<h3 style="margin-top:22px">Marketing par mois</h3><div class="step"><button onclick="changeMarketing(-500)">−</button><output>'+money(state.marketing)+'</output><button onclick="changeMarketing(500)">+</button></div></section>'+
+ '<section class="card"><h2>Équipe et capacité</h2><p>Charge contrats : <b>'+load+' / '+cap+'</b></p><div class="bar '+(load>cap?'red':'blue')+'"><i style="width:'+clamp(load/cap*100,0,100)+'%"></i></div>'+
+ '<div class="grid"><button class="choice" onclick="hire(\'staff\')"><b>Recruter un employé</b><span>Salaire '+money(sec.salary)+'/mois · capacité +2 · frais CHF 1’000</span></button><button class="choice" onclick="hire(\'sales\')"><b>Recruter un commercial</b><span>Salaire CHF 5’500/mois · meilleurs appels d’offres · frais CHF 1’000</span></button></div>'+
+ '<p class="muted">Employés : '+state.staff+' · Commerciaux : '+state.sales+'</p><div class="row"><button class="btn ghost" onclick="fire(\'staff\')">Licencier un employé</button><button class="btn ghost" onclick="fire(\'sales\')">Licencier un commercial</button></div></section>'+
+ '<section class="card"><h2>Banque</h2><p>Dette actuelle : <b>'+money(state.debt)+'</b>. Intérêt mensuel faible, mais à rembourser.</p><div class="row"><button class="btn blue" onclick="loan()">Emprunter CHF 20’000</button><button class="btn ghost" onclick="repay()">Rembourser CHF 10’000</button></div></section>';
+}
+function contractsView(){
+ const offers=state.offers.map(o=>{const c=bidChance(state,o);return '<div class="offer"><div class="row"><div class="grow"><h3>'+esc(o.client)+'</h3><span class="pill">'+esc(o.type)+'</span><span class="pill">Charge '+o.load+'</span><span class="pill '+(state.reputation>=o.minRep?'good':'warn')+'">Réputation conseillée '+o.minRep+'</span><span class="pill '+(state.quality>=o.minQuality?'good':'warn')+'">Qualité conseillée '+o.minQuality+'</span></div><div style="text-align:right"><div class="price">'+money(o.monthly)+'</div><div class="muted">par mois · '+o.months+' mois</div></div></div><div class="bar '+(c>=60?'':'gold')+'"><i style="width:'+c+'%"></i></div><div class="row"><span class="grow"><b>'+c+' %</b> de chances de signer</span><button class="btn primary" onclick="doBid(\''+o.id+'\')">Répondre à l’offre</button></div></div>'}).join('')||'<p class="muted">Aucune offre pour le moment. Avance d’un mois ou cherche des clients.</p>';
+ const active=state.contracts.map(c=>'<div class="offer"><div class="row"><div class="grow"><h3>'+esc(c.client)+'</h3><span class="pill good">Actif</span><span class="pill">Charge '+c.load+'</span></div><div style="text-align:right"><div class="price">'+money(c.monthly)+'</div><div class="muted">encore '+c.monthsLeft+' mois</div></div></div></div>').join('')||'<p class="muted">Aucun contrat actif. Signe ta première offre ci-dessus.</p>';
+ return (notice?'<section class="card success"><b>'+esc(notice)+'</b></section>':'')+'<section class="card"><h2>Contrats et appels d’offres</h2><p class="muted">Capacité équipe : <b>'+contractLoad(state)+' / '+capacity(state)+'</b>. Si tu dépasses, la qualité baisse.</p>'+offers+'<button class="btn blue" onclick="searchClients()">Chercher d’autres clients · CHF 500</button></section><section class="card"><h2>Contrats actifs</h2>'+active+'</section>';
+}
+function rivalsView(){
+ const rows=[{name:state.company.name,share:state.marketShare,price:state.price,quality:state.quality,you:true},...state.rivals].sort((a,b)=>b.share-a.share);
+ return '<section class="card"><h2>Concurrence dans le canton de '+esc(state.company.canton)+'</h2><p class="muted">Ils changent leurs prix et leur qualité chaque mois. Ton but : passer devant eux.</p>'+
+ rows.map((r,i)=>'<div class="offer"><div class="row"><div class="grow"><h3>'+(i+1)+'. '+esc(r.name)+(r.you?' <span class="pill good">Toi</span>':'')+'</h3><span class="pill">Prix '+Math.round(r.price)+' %</span><span class="pill">Qualité '+Math.round(r.quality)+'/100</span></div><div class="price">'+r.share+' %</div></div><div class="bar '+(r.you?'red':'blue')+'"><i style="width:'+clamp(r.share*2.2,0,100)+'%"></i></div></div>').join('')+
+ '<p class="muted">Pour gagner des parts : baisse un peu les prix, monte la qualité, investis en marketing ou recrute un commercial.</p></section>'+objectiveCard();
+}
+function render(){
+ if(!app)return; header();
+ if(!state){app.innerHTML=setupView();return}
+ if(state.gameOver){app.innerHTML='<section class="card danger"><h2>Faillite</h2><p>La trésorerie est tombée trop bas. Ce n’est pas la fin du monde : recommence avec un autre secteur, un autre canton ou un capital plus confortable.</p><button class="btn primary big" onclick="resetGame()">Créer une nouvelle société</button></section>';return}
+ app.innerHTML=tab==='home'?homeView():tab==='company'?companyView():tab==='contracts'?contractsView():rivalsView();
+}
+function pickSector(k){setup.name=document.getElementById('companyName')?.value||setup.name;setup.canton=document.getElementById('canton')?.value||setup.canton;setup.sector=k;render()}
+function pickCapital(v){setup.name=document.getElementById('companyName')?.value||setup.name;setup.canton=document.getElementById('canton')?.value||setup.canton;setup.capital=v;render()}
+function startGame(){setup.name=document.getElementById('companyName').value;setup.canton=document.getElementById('canton').value;state=createState(setup);tab='home';notice='Société créée. Premier objectif : signer un contrat.';save();render()}
+function nextMonth(){notice='';advanceMonth(state);save();render();window.scrollTo({top:0,behavior:'smooth'})}
+function chooseEvent(i){const e=state.pendingEvent;if(!e)return;notice=i===0?e.ea(state):e.eb(state);state.pendingEvent=null;state.log.unshift(notice);checkObjectives(state);save();render()}
+function doBid(id){notice=bid(state,id).msg;checkObjectives(state);save();render()}
+function searchClients(){if(state.cash<500){notice='Pas assez de trésorerie pour chercher des clients.'}else{state.cash-=500;state.offers=makeOffers(state);notice='Nouvelles offres trouvées.'}save();render()}
+function changePrice(d){state.price=clamp(state.price+d,70,150);notice='Prix réglé à '+state.price+' %. Effet au mois suivant.';save();render()}
+function changeMarketing(d){state.marketing=clamp(state.marketing+d,0,6000);notice='Marketing : '+money(state.marketing)+' par mois.';save();render()}
+function quickQuality(){if(state.cash<2500){notice='Il faut CHF 2’500 pour former l’équipe.'}else{state.cash-=2500;state.quality=clamp(state.quality+8,0,100);notice='Qualité améliorée : '+Math.round(state.quality)+'/100.'}save();render()}
+function hire(kind){if(state.cash<1000){notice='Il faut CHF 1’000 de frais de recrutement.'}else{state.cash-=1000;state[kind]++;notice=kind==='staff'?'Employé recruté. Capacité augmentée.':'Commercial recruté. Tes offres auront plus de chances.';checkObjectives(state)}save();render()}
+function fire(kind){const min=kind==='staff'?1:0;if(state[kind]<=min){notice='Tu ne peux pas descendre plus bas.'}else if(state.cash<2000){notice='Il faut CHF 2’000 d’indemnité.'}else{state.cash-=2000;state[kind]--;state.reputation=clamp(state.reputation-2,0,100);notice='Départ enregistré. Réputation -2.'}save();render()}
+function loan(){state.cash+=20000;state.debt+=20000;notice='Emprunt reçu : +CHF 20’000. Pense à rembourser.';save();render()}
+function repay(){const v=Math.min(10000,state.debt,Math.max(0,state.cash));if(v<=0)notice='Rien à rembourser avec la trésorerie actuelle.';else{state.cash-=v;state.debt-=v;notice='Remboursement : '+money(v)+'.'}save();render()}
+function resetGame(){if(confirm('Recommencer avec une nouvelle société ? La partie actuelle sera effacée.')){state=null;tab='home';notice='';try{localStorage.removeItem(SAVE_KEY)}catch(e){}render()}}
+if(typeof document!=='undefined'){
+ document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
+ load();render();
+}
+</script>
+</body>
+</html>
